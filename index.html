@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#09040f">
+  <title>SOSIK DANCE — усатая династия</title>
+  <meta name="description" content="Ритм-игра: танцуй под трек «Династия» усатым сосисом. Пять танцев, флекс-режим и династия усов.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app" data-state="menu">
+    <div class="bg" aria-hidden="true">
+      <div class="aurora aurora-a"></div>
+      <div class="aurora aurora-b"></div>
+      <div class="aurora aurora-c"></div>
+      <div class="club-ceiling">
+        <span class="disco-rope"></span>
+        <div class="disco-ball"><i></i><b></b></div>
+      </div>
+      <div class="beam beam-a"></div>
+      <div class="beam beam-b"></div>
+      <div class="beam beam-c"></div>
+      <div class="stage-floor"></div>
+      <div class="floor-grid"></div>
+      <div class="crowd" id="crowd"></div>
+      <div class="speaker speaker-left"><span></span><span></span><span></span></div>
+      <div class="speaker speaker-right"><span></span><span></span><span></span></div>
+      <div class="eq" id="eq"></div>
+      <div class="grain"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <section id="screen-menu" class="screen menu">
+      <header class="menu-top">
+        <div class="logo-lockup">
+          <div class="logo-kicker"><span class="rec-dot"></span> УСАТЫЙ ТАНЦПОЛ · 18+</div>
+          <h1 class="logo">SOSIK<span>DANCE</span></h1>
+          <p class="logo-sub">династия усов на танцполе</p>
+        </div>
+        <button id="btn-sound-menu" class="round-btn sound-btn" type="button" aria-label="Включить или выключить звук">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.7 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l5 5m0-5-5 5"/></svg>
+        </button>
+      </header>
+
+      <div class="menu-grid">
+        <div class="menu-hero">
+          <div class="track-card">
+            <div class="track-cover"><img src="assets/sprites/track-avatar.png" alt=""></div>
+            <div class="track-info">
+              <span class="track-label">СЕГОДНЯ В КЛУБЕ</span>
+              <strong>ДИНАСТИЯ</strong>
+              <span>villain madkid · 2:30 · 140 BPM</span>
+            </div>
+            <div class="track-live"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="menu-dancer-wrap">
+            <div class="hero-spot"></div>
+            <div class="hero-ring"></div>
+            <img id="menu-dancer" class="menu-dancer" src="assets/sprites/idle/1.png" alt="Усатый танцор">
+            <div class="hero-shadow"></div>
+            <div class="float-note fn-1">ФЛЕКС</div>
+            <div class="float-note fn-2">УСЫ</div>
+            <div class="float-note fn-3">РИТМ</div>
+          </div>
+
+          <p class="menu-tagline">Один ус, пять танцев и целая династия. Лови ритм, жми стрелки и не дай усам упасть.</p>
+        </div>
+
+        <aside class="menu-panel">
+          <div class="panel-head">
+            <span class="panel-kicker">ШАГ 1 ИЗ 1</span>
+            <h2>ВЫБЕРИ СЛОЖНОСТЬ</h2>
+          </div>
+          <div id="difficulty-list" class="difficulty-list" role="radiogroup" aria-label="Сложность"></div>
+          <button id="btn-play" class="play-btn" type="button">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="play-copy"><b>НАЧАТЬ ТАНЦЫ</b><small id="play-sub">ФЛЕКС · 259 ударов</small></span>
+            <span class="play-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="panel-hint">Стрелки или <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · на телефоне — тапай по стрелкам<br><span class="hint-flex">SPACE — флекс, когда шкала полная</span></p>
+          <div class="panel-best">
+            <span>ЛИЧНЫЙ РЕКОРД</span>
+            <strong id="menu-best">—</strong>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="menu-footer">
+        <span>5 стилей · 40 кадров · один человек-усы</span>
+        <span class="footer-mid">SOSIK DANCE · v1.0</span>
+        <span>сделано с уважением к усам</span>
+      </footer>
+    </section>
+
+    <section id="screen-game" class="screen game" hidden>
+      <header class="hud">
+        <div class="hud-block hud-left">
+          <div class="mini-logo">SOSIK<span>DANCE</span></div>
+          <div class="stat"><span>ОЧКИ</span><strong id="score">0</strong></div>
+        </div>
+        <div class="hud-combo" id="hud-combo">
+          <div class="combo-number"><span id="combo">0</span><small>КОМБО</small></div>
+          <div class="combo-mult" id="mult">x1.0</div>
+        </div>
+        <div class="hud-block hud-right">
+          <div class="stat stat-acc"><span>ТОЧНОСТЬ</span><strong id="acc">100,0%</strong></div>
+          <button id="btn-pause" class="round-btn" type="button" aria-label="Пауза">
+            <svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button id="btn-sound-game" class="round-btn sound-btn" type="button" aria-label="Включить или выключить звук">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.7 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l5 5m0-5-5 5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <div class="stage-side">
+          <div class="stage-topline">
+            <span class="song-mini"><span class="rec-dot"></span> ДИНАСТИЯ <em>· villain madkid</em></span>
+            <span id="dance-name" class="dance-name">ТАНЕЦ 1 · ДИСКО</span>
+          </div>
+
+          <div class="dancer-zone" id="dancer-zone">
+            <div class="character-spot"></div>
+            <div class="character-ring"></div>
+            <img id="dancer" class="dancer" src="assets/sprites/idle/1.png" alt="Усатый танцор">
+            <div class="dancer-shadow"></div>
+            <div id="speech" class="speech" aria-live="polite"></div>
+            <div id="judgement" class="judgement" aria-live="polite"></div>
+            <div id="combo-burst" class="combo-burst"></div>
+          </div>
+
+          <div class="control-row">
+            <div class="flex-widget">
+              <div class="flex-head"><span>ФЛЕКС</span><b id="flex-pct">0%</b></div>
+              <div class="flex-bar"><i id="flex-fill"></i><span class="flex-shine"></span></div>
+            </div>
+            <button id="btn-flex" class="flex-btn" type="button" disabled>
+              <span>ФЛЕКС</span><kbd>SPACE</kbd>
+            </button>
+          </div>
+
+          <div class="progress-row">
+            <span id="time-now">0:00</span>
+            <div class="progress"><i id="progress-fill"></i><b id="progress-dot"></b></div>
+            <span id="time-total">2:30</span>
+          </div>
+        </div>
+
+        <div class="track-side">
+          <div class="track-topline">
+            <div><span class="live-dot"></span> LIVE MIX</div>
+            <div id="track-diff">ФЛЕКС</div>
+          </div>
+          <div id="highway" class="highway">
+            <div class="lane-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="notes-layer" class="notes-layer" aria-hidden="true"></div>
+            <div class="hit-line" aria-hidden="true"><span>HIT</span></div>
+            <div id="receptors" class="receptors"></div>
+            <div class="highway-glow" aria-hidden="true"></div>
+          </div>
+          <div class="track-bottom"><span id="hit-hint">ЖМИ В РИТМ</span><span id="song-count">0 / 0</span></div>
+        </div>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+
+    <div id="countdown" class="overlay countdown" hidden>
+      <div class="countdown-inner">
+        <div class="countdown-kicker">ДИНАСТИЯ НАЧИНАЕТСЯ</div>
+        <div id="countdown-number" class="countdown-number">3</div>
+        <div class="countdown-bar"><i id="countdown-fill"></i></div>
+        <div class="countdown-tip">СТРЕЛКИ / WASD / ТАП</div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay pause" hidden>
+      <div class="pause-card">
+        <span class="panel-kicker">ПЕРЕРЫВ НА УСЫ</span>
+        <h2>ПАУЗА</h2>
+        <div class="pause-stats">
+          <div><span>ОЧКИ</span><b id="pause-score">0</b></div>
+          <div><span>КОМБО</span><b id="pause-combo">0</b></div>
+          <div><span>ТОЧНОСТЬ</span><b id="pause-acc">100%</b></div>
+        </div>
+        <button id="btn-resume" class="play-btn" type="button"><span class="play-copy"><b>ПРОДОЛЖИТЬ</b><small>вернуться в ритм</small></span><span class="play-arrow">→</span></button>
+        <div class="pause-links">
+          <button id="btn-restart" type="button">ЗАНОВО</button>
+          <button id="btn-menu" type="button">В МЕНЮ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="results" class="overlay results" hidden>
+      <div class="results-card">
+        <div class="results-left">
+          <span class="panel-kicker">ТАНЦПОЛ ОЦЕНИЛ</span>
+          <div id="rank" class="rank">S</div>
+          <div id="new-record" class="new-record" hidden>НОВЫЙ РЕКОРД</div>
+          <img id="result-dancer" class="result-dancer" src="assets/sprites/dance5/6.png" alt="">
+        </div>
+        <div class="results-right">
+          <h2 id="result-title">КРАСАВА!</h2>
+          <p id="result-sub">Усы на месте, ритм пойман.</p>
+          <div class="result-score"><span>ОЧКИ</span><strong id="result-score">0</strong></div>
+          <div class="result-grid">
+            <div><span>ТОЧНОСТЬ</span><b id="result-acc">0%</b></div>
+            <div><span>МАКС. КОМБО</span><b id="result-combo">0</b></div>
+            <div><span>PERFECT</span><b id="result-perfect">0</b></div>
+            <div><span>GREAT</span><b id="result-great">0</b></div>
+            <div><span>GOOD</span><b id="result-good">0</b></div>
+            <div><span>МИМО</span><b id="result-miss">0</b></div>
+          </div>
+          <div class="result-best">ЛИЧНЫЙ РЕКОРД: <b id="result-best">0</b></div>
+          <div class="result-actions">
+            <button id="btn-again" class="play-btn" type="button"><span class="play-copy"><b>ЕЩЁ РАЗ</b><small>усы требуют повтора</small></span><span class="play-arrow">↻</span></button>
+            <button id="btn-result-menu" class="ghost-btn" type="button">В МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+    </div>
+
+    <noscript><div class="noscript">Для игры нужен JavaScript. Включи его — и усы пустятся в пляс.</div></noscript>
+  </div>
+
+  <audio id="song" src="assets/dinastija.mp3" preload="auto"></audio>
+  <script src="js/chart.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
